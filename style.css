@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+
+main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+
+header { text-align: center; margin-bottom: 1rem; }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+header p, .note, footer { color: #59636e; }
+header p { margin: 0; }
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d1d9e0;
+  border-radius: .5rem;
+  padding: 1rem;
+}
+
+h2 { font-size: 1.125rem; margin: 0 0 .5rem; }
+h2 small { font-size: .875rem; font-weight: 400; color: #59636e; }
+
+label { display: block; font-size: .875rem; font-weight: 600; margin: .5rem 0 .25rem; }
+
+.row { display: flex; gap: .5rem; }
+
+input, button {
+  font: inherit;
+  padding: .5rem .75rem;
+  border: 1px solid #d1d9e0;
+  border-radius: .375rem;
+}
+
+input { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+input:focus { outline: 2px solid #0969da; outline-offset: -1px; }
+input[readonly] { background: #f6f8fa; }
+
+button { background: #f6f8fa; color: inherit; cursor: pointer; white-space: nowrap; }
+button:hover { background: #eaeef2; }
+button.primary { background: #0969da; border-color: #0969da; color: #fff; }
+button.primary:hover { background: #0860ca; }
+.field { position: relative; flex: 1; min-width: 0; }
+.field input { padding-right: 2.5rem; }
+button.copy {
+  position: absolute; top: 50%; right: .25rem; transform: translateY(-50%);
+  display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  border: 0; background: transparent; color: #59636e;
+}
+button.copy:hover { background: #eaeef2; color: #1f2328; }
+button.copy svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+button.copy .icon-done, button.copy.done .icon-copy { display: none; }
+button.copy.done .icon-done { display: block; }
+button.copy.done { color: #1a7f37; }
+
+.result { min-height: 1.5em; margin: .25rem 0 0; font-size: .875rem; }
+.valid { color: #1a7f37; }
+.invalid { color: #d1242f; }
+input.valid { border-color: #1a7f37; }
+input.invalid { border-color: #d1242f; }
+
+.note { font-size: .875rem; text-align: center; margin: 1rem 0 0; }
+
+footer { font-size: .875rem; text-align: center; padding: 0 1rem 1rem; }
+footer a { color: inherit; }
+
+@media (max-width: 30rem) {
+  main, .card { padding: .75rem; }
+  h1 { font-size: 1.25rem; }
+  input, button { padding: .5rem; }
+  .field input { padding-right: 2.5rem; }
+  button.copy { padding: 0; }
+}

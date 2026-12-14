@@ -1,0 +1,10 @@
+title: "VKN / TCKN Generator & Validator"
+description: "Generate and validate Turkish tax numbers (VKN, Vergi Kimlik No) and identity numbers (TCKN, TC Kimlik No) for testing. Free, runs in your browser."
+tagline: "Vergi Kimlik No & TC Kimlik No"
+url: "https://fakarsu1.github.io"
+baseurl: "/vkn-tckn-generator"
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+exclude: ["README.md", "Gemfile", "Gemfile.lock"]
+

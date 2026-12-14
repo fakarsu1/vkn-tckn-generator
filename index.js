@@ -42,7 +42,7 @@ function generateTckn() {
 
   }
 
-  var digit10 = ((digitTotal13579 * 7) - digitTotal2468) % 10;
+  var digit10 = (((digitTotal13579 * 7) - digitTotal2468) % 10 + 10) % 10;
   var digit11 = (digitTotal13579 + digitTotal2468 + digit10) % 10;
 
   return random + digit10 + digit11;
@@ -88,7 +88,7 @@ function validateTckn(value) {
     }
   }
 
-  var digit10 = ((digitTotal13579 * 7) - digitTotal2468) % 10;
+  var digit10 = (((digitTotal13579 * 7) - digitTotal2468) % 10 + 10) % 10;
   if (digit10 !== parseInt(value[9])) {
     return false;
   }
@@ -98,69 +98,61 @@ function validateTckn(value) {
   return digit11 === parseInt(value[10]);
 }
 
-function onClickGenerateVkn() {
-  document.getElementById("generatedVknInput").value = generateVkn();
+function setupGenerator(prefix, generate) {
+  var output = document.getElementById(prefix + "Generated");
+  document.getElementById(prefix + "Generate").addEventListener("click", function () {
+    output.value = generate();
+  });
+  output.value = generate();
 }
 
-function onClickGenerateTckn() {
-  document.getElementById("generatedTcknInput").value = generateTckn();
+function setupValidator(prefix, validate, length) {
+  var input = document.getElementById(prefix + "Validate");
+  var result = document.getElementById(prefix + "Result");
+
+  input.addEventListener("input", function () {
+    var value = input.value.trim();
+    input.classList.remove("valid", "invalid");
+    result.className = "result";
+    result.textContent = "";
+    if (!value) {
+      return;
+    }
+
+    var isValid = validate(value);
+    var state = isValid ? "valid" : "invalid";
+    input.classList.add(state);
+    result.classList.add(state);
+    if (isValid) {
+      result.textContent = "\u2713 Valid";
+    } else if (!/^[0-9]+$/.test(value) || value.length !== length) {
+      result.textContent = "\u2717 Invalid: must be " + length + " digits";
+    } else {
+      result.textContent = "\u2717 Invalid: check digits do not match";
+    }
+  });
 }
 
-function copyToClipBoard(e) {
-  var value = document.getElementById(e.target.dataset.copyTarget).value;
-  navigator.clipboard.writeText(value);
-
-  var popover = bootstrap.Popover.getInstance(e.target);
-  e.target.dataset.bsContent = "Copied: " + value;
-  popover.dispose();
-  popover = bootstrap.Popover.getOrCreateInstance(e.target);
-  popover.show();
-
-  e.target.addEventListener("mouseout", function () {
-    e.target.dataset.bsContent = "Copy to clipboard";
-    popover.dispose();
-    bootstrap.Popover.getOrCreateInstance(e.target);
-  }, { once: true });
-}
-
-function onInputValidateVkn() {
-  var element = document.getElementById("validateVknInput");
-
-  element.classList.remove("is-valid", "is-invalid");
-  if (!element.value) {
-    return;
-  }
-
-  var isValid = validateVkn(element.value);
-  element.classList.add(isValid ? "is-valid" : "is-invalid");
-}
-
-function onInputValidateTckn() {
-  var element = document.getElementById("validateTcknInput");
-
-  element.classList.remove("is-valid", "is-invalid");
-  if (!element.value) {
-    return;
-  }
-
-  var isValid = validateTckn(element.value);
-  element.classList.add(isValid ? "is-valid" : "is-invalid");
+function setupCopy(button) {
+  button.addEventListener("click", function () {
+    var value = document.getElementById(button.dataset.target).value;
+    navigator.clipboard.writeText(value).then(function () {
+      button.classList.add("done");
+      button.title = "Copied";
+      setTimeout(function () {
+        button.classList.remove("done");
+        button.title = "Copy";
+      }, 1500);
+    });
+  });
 }
 
 function init() {
-  document.getElementById("generateVknButton").addEventListener("click", onClickGenerateVkn);
-  document.getElementById("generateTcknButton").addEventListener("click", onClickGenerateTckn);
-
-  document.getElementById("validateVknInput").addEventListener("input", onInputValidateVkn);
-  document.getElementById("validateTcknInput").addEventListener("input", onInputValidateTckn);
-
-  document.querySelectorAll(".btn-copy").forEach(function (element) {
-    element.addEventListener("click", copyToClipBoard);
-    new bootstrap.Popover(element);
-  });
-
-  onClickGenerateVkn();
-  onClickGenerateTckn();
+  setupGenerator("vkn", generateVkn);
+  setupGenerator("tckn", generateTckn);
+  setupValidator("vkn", validateVkn, 10);
+  setupValidator("tckn", validateTckn, 11);
+  document.querySelectorAll("button.copy").forEach(setupCopy);
 }
 
 document.addEventListener("DOMContentLoaded", init);
